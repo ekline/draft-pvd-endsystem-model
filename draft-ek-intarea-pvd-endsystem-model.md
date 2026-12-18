@@ -71,8 +71,8 @@ learned from another network might fail to reach the intended
 destination. It might instead reach a different destination that uses
 the same address.
 
-{{RFC7556}} describes an architecture in which each consistent set of
-network configuration information forms a Provisioning Domain (PvD).
+{{RFC7556}} defines a Provisioning Domain (PvD) as a consistent set of
+network configuration information.
 Its reference model covers host behavior, application programming
 interfaces (APIs), and the role of policy in the selection and use of
 PvDs.
@@ -160,9 +160,9 @@ Interface attachment:
 
 PvD association:
 : The relationship between a network configuration object and a PvD
-  to which the information belongs. A transport endpoint can also have
-  PvD associations ({{listeners}}). The endpoint is not itself a network
-  configuration object.
+  that includes it. A transport endpoint can also have PvD associations
+  ({{listeners}}). The endpoint is not itself a network configuration
+  object.
 
 Eligible configuration object:
 : A network configuration object that a host can consider for a
@@ -306,12 +306,11 @@ nonempty subset of PvDs.
 
 # The PvD-Aware End System Model {#model}
 
-This model uses the definition of a PvD in {{RFC7556}}. It takes as
-input the associations between network configuration objects and PvDs.
-Network configuration protocols, administrative configuration, and local
-policy can establish these associations. This document does not specify
-how a host determines whether a set of configuration information is
-internally consistent.
+A PvD supplies a consistent set of network configuration information
+as defined in {{RFC7556}}. The model takes the associations between
+network configuration objects and PvDs as inputs. Network configuration
+protocols, administrative configuration, and local policy can establish
+these associations.
 
 The origin of configuration information can affect how a host
 authenticates it and whether the host accepts it. The origin can also
@@ -336,16 +335,15 @@ is reachable through each of several candidate PvDs. The result of that
 assessment can influence the choice of a PvD for a connection attempt.
 
 PvD associations constrain the configuration information available to
-existing algorithms. They do not replace the rules for address, route,
-or next-hop selection, address scope, or other IP processing. Two
-objects associated with the same PvD are not necessarily usable together.
+existing algorithms. The rules for address selection, route selection,
+next-hop selection, address scope, and other IP processing continue to
+apply within a PvD.
 
 For example, two default routers in the same PvD provide different
 exits from an IPv6 network. Only one advertises 2001:db8:1::/64. For a
 source address in that prefix, {{Section 3.2 of RFC8028}} recommends
 preferring the router that advertised it, regardless of Default Router
-Preference. Membership in the same PvD does not make the two routers
-equivalent for this transmission.
+Preference.
 
 A host can use several PvDs concurrently, even on behalf of a single
 application. For example, an application can serve requests from the
@@ -382,8 +380,8 @@ validation, destination address checks, or authorization policy.
 
 ## Network Configuration Information {#configuration}
 
-A network configuration object can belong to several PvDs at the same
-time. The association rules in {{existing}} continue to apply to
+A network configuration object can be associated with several PvDs at
+once. The association rules in {{existing}} continue to apply to
 configuration obtained by the procedures in {{RFC8801}}.
 
 For example, two routers on the same link each advertise a different
@@ -432,10 +430,10 @@ For a particular PvD `p`, the set of associated objects is:
 C(p) = { c in C | p in P(c) }
 ~~~
 
-In other words, `C(p)` contains each object whose associations include
-`p`, even if the object also belongs to other PvDs. Host policy and
-protocol requirements can further restrict which of these objects are
-eligible for an operation.
+`C(p)` contains all objects associated with `p`, including those shared
+with other PvDs. Host policy and protocol requirements can further
+restrict which objects are eligible for an operation. Existing networking
+algorithms determine which inputs are applicable to that operation.
 
 When a host performs a networking operation that requires a specific
 PvD, the host MUST restrict its selection of network configuration
@@ -463,9 +461,8 @@ resolver, and interface attachment. The network reached through Y
 discards packets with a source address from X.
 
 If the host pools the objects from X and Y without regard to their
-associations, it can select the source address from X and the route
-from Y. Each object belongs to a permitted PvD, but the resulting
-combination fails.
+associations, it can select the source address assignment from X and
+the route from Y. No permitted PvD is associated with both objects.
 
 For this example, let `A` denote the set of permitted candidate PvDs,
 `s` the source address assignment, `r` the route, and `i` the outgoing
@@ -492,15 +489,15 @@ datagrams without a source route.
 
 Weak End System behavior:
 : A host has two interfaces, an address assignment on each, and routes
-  through both. All the attachments, assignments, and routes belong to
-  a common PvD. The PvD associations alone do not restrict transmission
-  to the interface on which the source address was configured. A
-  compatible receive policy permits local delivery to either address
-  through either interface.
+  through both. The interface attachments, address assignments, and
+  routes are all associated with a common PvD. These associations do
+  not restrict transmission to the interface on which the source
+  address was configured. In this example, receive policy permits local
+  delivery to either address through either interface.
 
 Strong End System behavior:
 : Each interface attachment, its address assignments, and its routes
-  belong exclusively to a separate PvD. For a transmission that
+  are associated exclusively with a separate PvD. For a transmission that
   requires the PvD of the source address assignment, only routes through
   the corresponding interface are eligible. A receive policy that
   silently discards a datagram when the destination address assignment
@@ -526,11 +523,10 @@ connection or request. If the application does not specify one, the host
 selects one ({{Section 3.3.4.3 of RFC1122}}{:relative="#page-64"}).
 
 If an application specifies a source address and requires a particular
-PvD, the host can use that address only if an eligible assignment of
-that address exists in the required PvD. An assignment of the same
-address in another PvD does not suffice. If the application leaves the
-choice to the host, only eligible assignments contribute candidate
-source addresses ({{eligibility}}).
+PvD, only assignments of that address associated with the required PvD
+are eligible. If the application leaves the choice to the host, the
+host selects a source address from the eligible assignments
+({{eligibility}}).
 
 For an IPv6 destination, the candidate set and selection rules in
 {{Sections 4 and 5 of RFC6724}} still apply. The outgoing interface can
@@ -552,17 +548,17 @@ The usual rules for longest-prefix matching and route preference apply
 among eligible routes. This constraint does not require a separate
 routing table for each PvD.
 
-For example, PvD X has a default route. A route for 203.0.113.0/24
-belongs only to PvD Y. For a transmission to 203.0.113.7 that requires
-X, the more specific route in Y is ineligible. The host can use the
-default route in X if it is otherwise suitable.
+For example, PvD X has a default route. A route for 203.0.113.0/24 is
+associated only with PvD Y. For a transmission to 203.0.113.7 that
+requires X, the more specific route in Y is ineligible. The host can
+use the default route in X if it is otherwise eligible.
 
 In an IPv6 network with multiple prefixes and exits, the default router
 selection recommendations in {{Section 3.2 of RFC8028}} apply among
 eligible routers. {{Section 3.3 of RFC8028}} also recommends that a
 host following those recommendations implement Rule 5.5 of
-{{Section 5 of RFC6724}}. That rule favors a source address in a prefix
-advertised by the selected next hop.
+{{Section 5 of RFC6724}}. Under that rule, a source address in a prefix
+advertised by the selected next hop is preferred.
 
 ## Outgoing Packet Processing {#outgoing}
 
@@ -571,9 +567,10 @@ source address assignment, route, and outgoing interface attachment
 are subject to {{eligibility}}.
 
 For example, an application requires PvD X and specifies both a source
-address and an outgoing interface. The only assignment of the address
-belongs to X. The administrator has assigned the outgoing interface
-exclusively to PvD Y. The two objects have no permitted PvD in common.
+address and an outgoing interface. The only assignment of that address
+is associated only with X. The administrator has assigned the outgoing
+interface exclusively to PvD Y. The two objects have no permitted PvD
+in common.
 The host cannot satisfy both constraints for this transmission. Sending
 through Y instead would not satisfy the request.
 
@@ -683,9 +680,9 @@ the answers. The host need not use separate caches or resolver processes.
 
 The address returned by DNS does not by itself select a PvD. For a
 connection to `files.example` that requires X, the host can use the
-answer from X with an eligible source address and route in X. This
-revision does not specify general rules for transferring DNS results
-between PvDs.
+answer from X with a source address assignment and a route eligible for
+that connection. This revision does not specify general rules for
+transferring DNS results between PvDs.
 
 # Transport Layer Behavior {#transport}
 
