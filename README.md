@@ -1,18 +1,30 @@
-# Internet-Draft Template Repository
+<!-- regenerate: on (set to off if you edit this file) -->
 
-Use this repository as a template if you want to start working on
-[IETF](https://www.ietf.org/) documents. [Click here to create a new repository using the
-template](https://github.com/martinthomson/internet-draft-template/generate).
-Make sure to check "Include all branches", or you will need to enable GitHub Pages manually.
+# An End System Model for Provisioning Domains (PvDs)
 
-[Read the
-instructions](https://github.com/martinthomson/i-d-template/blob/main/doc/TEMPLATE.md)
-for more information.
+This is the working area for the individual Internet-Draft, "An End System Model for Provisioning Domains (PvDs)".
 
-Once you have created your own repository, start work by:
+* [Editor's Copy](https://ekline.github.io/draft-pvd-endsystem-model/#go.draft-ek-intarea-pvd-endsystem-model.html)
+* [Datatracker Page](https://datatracker.ietf.org/doc/draft-ek-intarea-pvd-endsystem-model)
+* [Individual Draft](https://datatracker.ietf.org/doc/html/draft-ek-intarea-pvd-endsystem-model)
+* [Compare Editor's Copy to Individual Draft](https://ekline.github.io/draft-pvd-endsystem-model/#go.draft-ek-intarea-pvd-endsystem-model.diff)
 
-1. Set "Workflow permissions" to "Read and write permissions"
-   [in the repository settings](../../settings/actions#actions_default_workflow_permissions_write).
 
-2. Rename the `draft-todo-yourname-protocol.md` file
-   [here](../../edit/main/draft-todo-yourname-protocol.md).
+## Contributing
+
+See the
+[guidelines for contributions](https://github.com/ekline/draft-pvd-endsystem-model/blob/main/CONTRIBUTING.md).
+
+The contributing file also has tips on how to make contributions, if you
+don't already know how to do that.
+
+## Command Line Usage
+
+Formatted text and HTML versions of the draft can be built using `make`.
+
+```sh
+$ make
+```
+
+Command line usage requires that you have the necessary software installed.  See
+[the instructions](https://github.com/martinthomson/i-d-template/blob/main/doc/SETUP.md).
