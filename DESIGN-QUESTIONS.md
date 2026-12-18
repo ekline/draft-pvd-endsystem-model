@@ -13,7 +13,9 @@ of the PvD-aware End System Model.
    identity and lifetime?
 
    **Open.** Distinguish local instance identity from an advertised PvD
-   ID. A PvD can persist independently of external connectivity.
+   ID. A PvD can persist independently of external connectivity. The
+   rules for creating, merging, retaining, and removing local PvD
+   instances remain open.
 
 3. What are the cardinality and lifetime rules for associations between
    PvDs and network configuration objects?
