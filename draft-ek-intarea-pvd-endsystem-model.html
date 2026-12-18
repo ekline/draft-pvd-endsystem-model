@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>An End System Model for Provisioning Domains (PvDs)</title>
+<title>The Provisioning Domain Aware End System Model</title>
 <meta content="Erik Kline" name="author">
 <meta content="
-       This document describes a model for how end systems use Provisioning
-Domains (PvDs) to organize network configuration information. 
+       RFC 1122 describes the Strong End System Model and the Weak End System
+Model for multihomed IPv4 hosts. RFC 7556 describes an architecture in
+which a host can use multiple Provisioning Domains (PvDs). 
+       This document defines a PvD-aware End System Model for IPv4 and IPv6
+hosts. It describes how a host uses the network configuration information
+associated with a PvD when it performs networking operations. It also
+describes logical interfaces through which applications can use PvDs. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Provisioning Domain" name="keyword">
 <meta content="PvD" name="keyword">
 <meta content="end system" name="keyword">
+<meta content="multihoming" name="keyword">
 <meta content="draft-ek-intarea-pvd-endsystem-model-latest" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
@@ -1043,7 +1049,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">PvD End System Model</td>
+<td class="center">PvD-Aware End System Model</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1064,7 +1070,7 @@ svg {
 <time datetime="2026-12-18" class="published">18 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
-<dd class="intended-status">Informational</dd>
+<dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
 <dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
@@ -1076,11 +1082,16 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">An End System Model for Provisioning Domains (PvDs)</h1>
+<h1 id="title">The Provisioning Domain Aware End System Model</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document describes a model for how end systems use Provisioning
-Domains (PvDs) to organize network configuration information.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">RFC 1122 describes the Strong End System Model and the Weak End System
+Model for multihomed IPv4 hosts. RFC 7556 describes an architecture in
+which a host can use multiple Provisioning Domains (PvDs).<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document defines a PvD-aware End System Model for IPv4 and IPv6
+hosts. It describes how a host uses the network configuration information
+associated with a PvD when it performs networking operations. It also
+describes logical interfaces through which applications can use PvDs.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1150,22 +1161,139 @@ Domains (PvDs) to organize network configuration information.<a href="#section-a
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-terminology-and-requirement" class="internal xref">Terminology and Requirements Language</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-background" class="internal xref">Background</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-the-weak-end-system-model" class="internal xref">The Weak End System Model</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-the-strong-end-system-model" class="internal xref">The Strong End System Model</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-multiple-provisioning-domai" class="internal xref">Multiple Provisioning Domains</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-existing-pvd-aware-host-req" class="internal xref">Existing PvD-Aware Host Requirements</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-the-pvd-aware-end-system-mo" class="internal xref">The PvD-Aware End System Model</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-provisioning-domains-and-ne" class="internal xref">Provisioning Domains and Network Interfaces</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-network-configuration-infor" class="internal xref">Network Configuration Information</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-provisioning-domain-identif" class="internal xref">Provisioning Domain Identification</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-provisioning-domain-selecti" class="internal xref">Provisioning Domain Selection</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.5">
+                <p id="section-toc.1-1.4.2.5.1"><a href="#section-4.5" class="auto internal xref">4.5</a>.  <a href="#name-relationship-to-other-end-s" class="internal xref">Relationship to Other End System Models</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-ip-layer-behavior" class="internal xref">IP Layer Behavior</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-source-address-selection" class="internal xref">Source Address Selection</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-destination-address-selecti" class="internal xref">Destination Address Selection</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-route-and-next-hop-selectio" class="internal xref">Route and Next-Hop Selection</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-outgoing-packet-processing" class="internal xref">Outgoing Packet Processing</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-incoming-packet-processing" class="internal xref">Incoming Packet Processing</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
+                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-icmp-processing" class="internal xref">ICMP Processing</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.7">
+                <p id="section-toc.1-1.5.2.7.1"><a href="#section-5.7" class="auto internal xref">5.7</a>.  <a href="#name-multicast-and-broadcast" class="internal xref">Multicast and Broadcast</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-name-resolution" class="internal xref">Name Resolution</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-transport-layer-behavior" class="internal xref">Transport Layer Behavior</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-connection-establishment" class="internal xref">Connection Establishment</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
+                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-listening-applications" class="internal xref">Listening Applications</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.3">
+                <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-connectionless-communicatio" class="internal xref">Connectionless Communication</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.4">
+                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-multipath-communication-and" class="internal xref">Multipath Communication and Connection Migration</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-changes-to-network-configur" class="internal xref">Changes to Network Configuration</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-logical-interfaces" class="internal xref">Logical Interfaces</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-pvd-unaware-applications" class="internal xref">PvD-Unaware Applications</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-operational-considerations" class="internal xref">Operational Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-privacy-considerations" class="internal xref">Privacy Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#section-15.1" class="auto internal xref">15.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
+                <p id="section-toc.1-1.15.2.2.1"><a href="#section-15.2" class="auto internal xref">15.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-example-deployments" class="internal xref">Example Deployments</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1">
+                <p id="section-toc.1-1.16.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-a-host-with-multiple-networ" class="internal xref">A Host with Multiple Network Interfaces</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.2">
+                <p id="section-toc.1-1.16.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-multiple-pvds-on-a-single-n" class="internal xref">Multiple PvDs on a Single Network Interface</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.3">
+                <p id="section-toc.1-1.16.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-a-virtual-machine-with-acce" class="internal xref">A Virtual Machine with Access to Provider Services</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1176,59 +1304,749 @@ Domains (PvDs) to organize network configuration information.<a href="#section-a
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">TODO Introduction<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-1">A multihomed host has several IP addresses. These addresses can belong
+to one or more network interfaces.
+<span><a href="https://rfc-editor.org/rfc/rfc1122#page-60" class="relref">Section 3.3.4</a> of [<a href="#RFC1122" class="cite xref">RFC1122</a>]</span> describes how the
+relationship between addresses and interfaces affects the way an IPv4
+host sends and receives datagrams.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">A host can obtain network configuration information from multiple
+sources. Information from one source might be unsuitable for use with
+information from another source.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">For example, a recursive DNS resolver can return an address that is
+reachable only through a particular network. A host that uses a route
+learned from another network might fail to reach the intended
+destination. It might instead reach a different destination that uses
+the same address.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4"><span>[<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> describes an architecture in which each consistent set of
+network configuration information forms a Provisioning Domain (PvD).
+Its reference model covers host behavior, application programming
+interfaces (APIs), and the role of policy in the selection and use of
+PvDs.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">A PvD-aware host maintains the association between network configuration
+information and the PvDs to which that information belongs. This
+association affects several components of the networking stack. In the
+DNS example, the host can use the PvD of the lookup to select a source
+address and a next hop for the subsequent connection. The destination
+address alone might not convey enough information to make these choices.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6"><span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> specifies how a host identifies PvDs from IPv6 Router
+Advertisements (RAs) and associates configuration information with
+those PvDs. <span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4" class="relref">Section 3.4</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> leaves two mechanisms outside
+its scope: how an application expresses its choice of a PvD or a set of
+PvDs, and how the host enforces that choice.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">The Transport Services API provides one way to express such a choice.
+The <code>pvd</code> Selection Property in <span><a href="https://rfc-editor.org/rfc/rfc9622#section-6.2.12" class="relref">Section 6.2.12</a> of [<a href="#RFC9622" class="cite xref">RFC9622</a>]</span> lets an
+application require, prohibit, prefer, or avoid a PvD instance or type
+when selecting a path. The choice can affect name resolution before
+the host attempts to establish a connection.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">This document seeks to specify the observable behavior of IPv4 and IPv6
+hosts across these operations. It does not prescribe an operating
+system, a programming language, or a network configuration protocol.
+A host can also obtain PvD configuration from local settings,
+administrative policy, or the configuration of a virtual network. The
+model does not depend on support for any particular PvD discovery
+protocol.<a href="#section-1-8" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="conventions-and-definitions">
+<div id="terms">
 <section id="section-2">
-      <h2 id="name-conventions-and-definitions">
-<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+      <h2 id="name-terminology-and-requirement">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-terminology-and-requirement" class="section-name selfRef">Terminology and Requirements Language</a>
       </h2>
-<p id="section-2-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+<p id="section-2-1">This document uses "host" and "end system" interchangeably. It adopts
+the terminology of <span><a href="https://rfc-editor.org/rfc/rfc7556#section-2" class="relref">Section 2</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8801#section-2" class="relref">Section 2</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>.
+The following summaries distinguish the general architecture from the
+specific procedures for RAs.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-2">
+        <dt id="section-2-2.1">Provisioning Domain (PvD):</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.2">
+          <p id="section-2-2.2.1">A consistent set of network configuration information.<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.3">Explicit PvD:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.4">
+          <p id="section-2-2.4.1">A PvD that the host constructs from information that explicitly
+identifies the PvD and its configuration. In <span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>, a PvD ID
+identifies an Explicit PvD.<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.5">Implicit PvD:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.6">
+          <p id="section-2-2.6.1">A PvD that the host constructs in the absence of explicit identification.
+For an RA without a PvD Option, <span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> uses the receiving interface
+and the source address of the RA to identify the Implicit PvD.<a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.7">PvD ID:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.8">
+          <p id="section-2-2.8.1">An identifier for a PvD. In <span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>, the PvD ID is a fully
+qualified domain name (FQDN). A host can use the FQDN or a different
+identifier in a local API (<span><a href="https://rfc-editor.org/rfc/rfc9622#section-6.2.12" class="relref">Section 6.2.12</a> of [<a href="#RFC9622" class="cite xref">RFC9622</a>]</span>).<a href="#section-2-2.8.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.9">PvD-aware host:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.10">
+          <p id="section-2-2.10.1">A host that groups network configuration information into PvDs and
+uses those associations when it performs networking operations.
+<span>[<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> calls this a "PvD-aware node".<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.11">PvD-aware application:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.12">
+          <p id="section-2-2.12.1">An application whose code or configuration explicitly accounts for
+PvDs or for particular PvD elements or properties. A PvD-unaware
+application has no such awareness.<a href="#section-2-2.12.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-2-3">This document also uses the following descriptive terms:<a href="#section-2-3" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-4">
+        <dt id="section-2-4.1">Network configuration object:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-4.2">
+          <p id="section-2-4.2.1">An individual item of network configuration information that a host
+maintains. Examples include an IP address, a route, a recursive DNS
+resolver, a DNS search domain, and a proxy configuration.<a href="#section-2-4.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-4.3">PvD association:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-4.4">
+          <p id="section-2-4.4.1">The relationship between a network configuration object and a PvD
+to which the information belongs.<a href="#section-2-4.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-4.5">Networking operation:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-4.6">
+          <p id="section-2-4.6.1">An action in which the host uses network configuration information.
+Examples include resolving a name, selecting a source address, and
+sending a datagram.<a href="#section-2-4.6.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-2-5">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
-appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+appear in all capitals, as shown here.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">This revision introduces no new requirements. <a href="#background" class="auto internal xref">Section 3</a> describes
+existing specifications. <a href="#model" class="auto internal xref">Section 4</a> introduces the proposed model. The
+sections that follow identify behavior for further specification.<a href="#section-2-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="background">
+<section id="section-3">
+      <h2 id="name-background">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-background" class="section-name selfRef">Background</a>
+      </h2>
+<p id="section-3-1"><span><a href="https://rfc-editor.org/rfc/rfc1122#page-61" class="relref">Section 3.3.4.2</a> of [<a href="#RFC1122" class="cite xref">RFC1122</a>]</span> describes two
+optional restrictions on a multihomed IPv4 host. The receive restriction
+relates the destination address to the incoming physical interface. The
+transmit restriction relates the source address to the outgoing physical
+interface. It applies only to datagrams without a source route.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2"><span>[<a href="#RFC1122" class="cite xref">RFC1122</a>]</span> expresses no preference between the following models. In the
+route computations, TOS denotes the IPv4 Type of Service.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<div id="weak">
+<section id="section-3.1">
+        <h3 id="name-the-weak-end-system-model">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-the-weak-end-system-model" class="section-name selfRef">The Weak End System Model</a>
+        </h3>
+<p id="section-3.1-1">On reception, the host does not discard a datagram solely because the
+destination address corresponds to a different physical interface.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">On transmission, the host does not restrict the choice of outgoing
+interface to the interface that corresponds to the source address.
+The route computation selects both a gateway and an interface:<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-3.1-3">
+<pre>
+route(dest IP addr, TOS) -&gt; gateway, interface
+</pre><a href="#section-3.1-3" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="strong">
+<section id="section-3.2">
+        <h3 id="name-the-strong-end-system-model">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-the-strong-end-system-model" class="section-name selfRef">The Strong End System Model</a>
+        </h3>
+<p id="section-3.2-1">On reception, the host silently discards a datagram if its destination
+address does not correspond to the physical interface on which it
+arrived.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">On transmission, the host sends a datagram without a source route only
+through the physical interface that corresponds to its source address.
+The route computation uses the source address to select a gateway that
+is directly reachable through that interface:<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-3.2-3">
+<pre>
+route(src IP addr, dest IP addr, TOS) -&gt; gateway
+</pre><a href="#section-3.2-3" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="multiple">
+<section id="section-3.3">
+        <h3 id="name-multiple-provisioning-domai">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-multiple-provisioning-domai" class="section-name selfRef">Multiple Provisioning Domains</a>
+        </h3>
+<p id="section-3.3-1">The architecture in <span>[<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> groups configuration information by
+its intended use. A PvD can include source address prefixes, routes,
+DNS search domains, and recursive DNS resolvers. It can contain IPv4
+configuration, IPv6 configuration, or both (<span><a href="https://rfc-editor.org/rfc/rfc7556#section-2.5" class="relref">Section 2.5</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span>).<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">For Implicit PvDs, <span><a href="https://rfc-editor.org/rfc/rfc7556#section-2.3" class="relref">Section 2.3</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> describes a default of one
+PvD per interface. Additional information can lead a host to group the
+configuration differently. For example, the RA procedure in <a href="#existing" class="auto internal xref">Section 3.4</a>
+distinguishes Implicit PvDs on the same interface by RA source address.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+<p id="section-3.3-3"><span><a href="https://rfc-editor.org/rfc/rfc7556#section-5.1" class="relref">Section 5.1</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> describes how a host constructs and maintains
+separate PvDs. The host does not automatically fill gaps in one PvD
+with information from another. Local policy can explicitly permit the
+host to supplement or combine configuration information.<a href="#section-3.3-3" class="pilcrow">¶</a></p>
+<p id="section-3.3-4"><span><a href="https://rfc-editor.org/rfc/rfc7556#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> follows a connection request from name
+resolution through next-hop and address selection. It also discusses
+listening applications and the enforcement of security policy. A PvD
+can provide access to a particular service without providing general
+Internet connectivity. <span><a href="https://rfc-editor.org/rfc/rfc7556#section-5.3" class="relref">Section 5.3</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> discusses how a host
+assesses connectivity and the limits of connectivity tests.<a href="#section-3.3-4" class="pilcrow">¶</a></p>
+<p id="section-3.3-5"><span><a href="https://rfc-editor.org/rfc/rfc7556#section-6" class="relref">Section 6</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> describes three levels of API support. At the
+basic level, the host selects PvDs without application input. At the
+intermediate level, applications express requirements and preferences.
+At the advanced level, applications can enumerate and select PvDs.
+Host policy and user choices can limit which PvDs an application can
+see or use. The architecture also provides for notifications of changes
+in the set of available PvDs.<a href="#section-3.3-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="existing">
+<section id="section-3.4">
+        <h3 id="name-existing-pvd-aware-host-req">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-existing-pvd-aware-host-req" class="section-name selfRef">Existing PvD-Aware Host Requirements</a>
+        </h3>
+<p id="section-3.4-1">The following rules apply to hosts that implement the procedures in
+<span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>. They describe how the host associates information with
+PvDs, not how it chooses among those PvDs for a particular operation.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-3.4-2">
+          <dt id="section-3.4-2.1">Router Advertisements:</dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.2">
+            <p id="section-3.4-2.2.1"><span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4" class="relref">Section 3.4</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> requires the host to associate an RA and
+its configuration information with the Explicit PvD identified by the
+first PvD Option, if present. The host ignores any further PvD Options
+in that RA. If the RA contains a header both inside and outside the
+PvD Option, the inner header takes precedence. The host compares PvD
+IDs without regard to case.<a href="#section-3.4-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.4-2.3"></dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.4">
+            <p id="section-3.4-2.4.1">If no PvD Option is present, the host associates the RA and its
+configuration information with the Implicit PvD identified by the
+receiving interface and the RA source address.<a href="#section-3.4-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.4-2.5"></dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.6">
+            <p id="section-3.4-2.6.1">The association extends to the objects that the RA provisions. These
+include default routers, addresses, more specific routes, and recursive
+DNS resolvers. For example, an address that the host generates from a
+Prefix Information Option (PIO) is associated with the PvD of the most
+recent RA that contained that PIO.<a href="#section-3.4-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.4-2.7">Stateless DHCPv6 configuration:</dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.8">
+            <p id="section-3.4-2.8.1"><span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4.1" class="relref">Section 3.4.1</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> requires the host to associate stateless
+configuration, such as a resolver address or a DNS search list, with
+all Explicit and Implicit PvDs advertised on the same interface in
+RAs with the Other Configuration (O) flag set.<a href="#section-3.4-2.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.4-2.9">Stateful DHCPv6 assignments:</dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.10">
+            <p id="section-3.4-2.10.1"><span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4.1" class="relref">Section 3.4.1</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> requires the host to associate a stateful
+assignment with the PvD advertised in an RA that has the Managed
+Address Configuration (M) flag set and includes a matching PIO. A PIO
+matches if its prefix contains the assignment. If no PvD matches an
+assigned address, the specification permits the host to associate that
+address with one or more Implicit PvDs received on the same interface.<a href="#section-3.4-2.10.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-3.4-2.11">DHCPv4 configuration:</dt>
+          <dd style="margin-left: 1.5em" id="section-3.4-2.12">
+            <p id="section-3.4-2.12.1"><span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4.2" class="relref">Section 3.4.2</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> requires the host to associate DHCPv4
+configuration with an Explicit PvD if exactly one Explicit PvD on
+the interface sets the Legacy (L) flag in its PvD Option. If several
+Explicit PvDs set the flag, the network is misconfigured. In that
+case, the specification recommends against association with any
+Explicit PvD. If no single Explicit PvD claims the configuration,
+the specification requires association with all Implicit PvDs on
+the interface used for DHCPv4.<a href="#section-3.4-2.12.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+</dl>
+<p id="section-3.4-3">For operations such as name resolution, address selection, and default
+router selection, <span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4" class="relref">Section 3.4</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> permits hosts and
+applications to consider only the configuration associated with a
+nonempty subset of PvDs.<a href="#section-3.4-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="model">
+<section id="section-4">
+      <h2 id="name-the-pvd-aware-end-system-mo">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-the-pvd-aware-end-system-mo" class="section-name selfRef">The PvD-Aware End System Model</a>
+      </h2>
+<p id="section-4-1">The model distinguishes two aspects of a networking operation:<a href="#section-4-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-4-2">
+        <dt id="section-4-2.1">Selection:</dt>
+        <dd style="margin-left: 1.5em" id="section-4-2.2">
+          <p id="section-4-2.2.1">The host or application identifies a PvD or a set of candidate PvDs
+for the operation.<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-4-2.3">Use:</dt>
+        <dd style="margin-left: 1.5em" id="section-4-2.4">
+          <p id="section-4-2.4.1">The host performs the operation with configuration information
+associated with a selected PvD.<a href="#section-4-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-4-3">These are distinct aspects of behavior, not a prescribed sequence of
+steps. For example, an application can request a lookup using a
+particular PvD. Alternatively, the host can assess whether a destination
+is reachable through each of several candidate PvDs. The result of that
+assessment can influence the choice of a PvD for a connection attempt.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-4">A host can use several PvDs concurrently, even on behalf of a single
+application. For example, an application can serve requests from the
+Internet while it retrieves data from a storage service on another
+network (<a href="#provider" class="auto internal xref">Appendix A.3</a>).<a href="#section-4-4" class="pilcrow">¶</a></p>
+<div id="interfaces">
+<section id="section-4.1">
+        <h3 id="name-provisioning-domains-and-ne">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-provisioning-domains-and-ne" class="section-name selfRef">Provisioning Domains and Network Interfaces</a>
+        </h3>
+<p id="section-4.1-1">A host can have multiple physical or virtual network interfaces. A
+network interface can participate in multiple PvDs. A PvD can be
+accessible through multiple network interfaces, as described in
+<span><a href="https://rfc-editor.org/rfc/rfc7556#section-2.3" class="relref">Section 2.3</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span>.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-2">The provisional model treats the association between network interfaces
+and PvDs as many-to-many. Consequently, selecting a network interface
+alone does not always select a PvD. Similarly, selecting a PvD does not
+always determine which network interface the host will use.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-3">A router can advertise several Explicit PvDs in separate RAs from the
+same link-local address (<span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.2" class="relref">Section 3.2</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>). In this case, even
+the combination of the receiving interface and the router address does
+not distinguish those PvDs.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="configuration">
+<section id="section-4.2">
+        <h3 id="name-network-configuration-infor">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-network-configuration-infor" class="section-name selfRef">Network Configuration Information</a>
+        </h3>
+<p id="section-4.2-1">A host can associate a network configuration object with one or more
+PvDs. For example, two routers on the same link each advertise a
+different PvD and set the O flag. Under the rules in <a href="#existing" class="auto internal xref">Section 3.4</a>, the
+host associates a recursive DNS resolver learned through stateless
+DHCPv6 on that interface with both PvDs. Each PvD can still have its own
+source address prefix and default router.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">In this example, the address of the resolver alone does not tell the
+host which source address or route to use for a query. Conversely, the
+fact that both PvDs use that resolver does not imply that a destination
+in a DNS answer is reachable through both PvDs.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">The model describes which information the host uses. It does not
+specify how the host stores routes or implements name resolution.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="identification">
+<section id="section-4.3">
+        <h3 id="name-provisioning-domain-identif">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-provisioning-domain-identif" class="section-name selfRef">Provisioning Domain Identification</a>
+        </h3>
+<p id="section-4.3-1">The same PvD ID can appear on more than one link. This section will
+describe how a host relates information from different configuration
+sources to the PvDs it makes available to applications.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="selection">
+<section id="section-4.4">
+        <h3 id="name-provisioning-domain-selecti">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-provisioning-domain-selecti" class="section-name selfRef">Provisioning Domain Selection</a>
+        </h3>
+<p id="section-4.4-1">This section will describe how application input, host policy, and
+available connectivity affect the set of candidate PvDs. It will also
+address how an application learns the result of selection.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="relationship">
+<section id="section-4.5">
+        <h3 id="name-relationship-to-other-end-s">
+<a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-relationship-to-other-end-s" class="section-name selfRef">Relationship to Other End System Models</a>
+        </h3>
+<p id="section-4.5-1">This section will compare how hosts receive and transmit datagrams
+under the PvD-aware model and the models in <a href="#weak" class="auto internal xref">Section 3.1</a> and <a href="#strong" class="auto internal xref">Section 3.2</a>.
+<span><a href="https://rfc-editor.org/rfc/rfc8028#section-1.1" class="relref">Section 1.1</a> of [<a href="#RFC8028" class="cite xref">RFC8028</a>]</span> illustrates the distinction between selecting
+a router that advertised a prefix and selecting a particular interface.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="ip">
+<section id="section-5">
+      <h2 id="name-ip-layer-behavior">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-ip-layer-behavior" class="section-name selfRef">IP Layer Behavior</a>
+      </h2>
+<p id="section-5-1">The following topics concern the use of PvD associations when a host
+sends, receives, or responds to IP packets. Address selection and route
+selection can affect each other (<span><a href="https://rfc-editor.org/rfc/rfc6724#section-7" class="relref">Section 7</a> of [<a href="#RFC6724" class="cite xref">RFC6724</a>]</span>).<a href="#section-5-1" class="pilcrow">¶</a></p>
+<div id="source">
+<section id="section-5.1">
+        <h3 id="name-source-address-selection">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-source-address-selection" class="section-name selfRef">Source Address Selection</a>
+        </h3>
+<p id="section-5.1-1"><span><a href="https://rfc-editor.org/rfc/rfc1122#page-61" class="relref">Section 3.3.4.2</a> of [<a href="#RFC1122" class="cite xref">RFC1122</a>]</span> requires a multihomed
+IPv4 host to let an application specify a source address for a new
+connection or request. If the application does not specify one, the host
+selects one (<span><a href="https://rfc-editor.org/rfc/rfc1122#page-64" class="relref">Section 3.3.4.3</a> of [<a href="#RFC1122" class="cite xref">RFC1122</a>]</span>). This
+section will cover both cases and the effect of PvD associations on the
+IPv6 candidate set and selection rules in Sections <a href="https://rfc-editor.org/rfc/rfc6724#section-4" class="relref">4</a> and <a href="https://rfc-editor.org/rfc/rfc6724#section-5" class="relref">5</a> of <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span>.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="destination">
+<section id="section-5.2">
+        <h3 id="name-destination-address-selecti">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-destination-address-selecti" class="section-name selfRef">Destination Address Selection</a>
+        </h3>
+<p id="section-5.2-1"><span><a href="https://rfc-editor.org/rfc/rfc6724#section-6" class="relref">Section 6</a> of [<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> orders IPv4 and IPv6 destinations using, among
+other inputs, the availability of a source address. This section will
+address destination lists that include results from different PvDs.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="routes">
+<section id="section-5.3">
+        <h3 id="name-route-and-next-hop-selectio">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-route-and-next-hop-selectio" class="section-name selfRef">Route and Next-Hop Selection</a>
+        </h3>
+<p id="section-5.3-1">This section will cover the choice of routes and next hops for a
+destination reachable through several PvDs. For IPv6 networks with
+multiple prefixes and exits, <span><a href="https://rfc-editor.org/rfc/rfc8028#section-3.2" class="relref">Section 3.2</a> of [<a href="#RFC8028" class="cite xref">RFC8028</a>]</span> recommends
+preferring a default router that advertised the source address prefix.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="outgoing">
+<section id="section-5.4">
+        <h3 id="name-outgoing-packet-processing">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-outgoing-packet-processing" class="section-name selfRef">Outgoing Packet Processing</a>
+        </h3>
+<p id="section-5.4-1">An application can specify a source address and an outgoing interface
+that have no PvD in common. This section will cover such conflicts and
+their effect on transmission.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="incoming">
+<section id="section-5.5">
+        <h3 id="name-incoming-packet-processing">
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-incoming-packet-processing" class="section-name selfRef">Incoming Packet Processing</a>
+        </h3>
+<p id="section-5.5-1">This section will examine what the host can infer from the receiving
+interface, local destination address, and transport state. Several PvDs
+can be consistent with the same observations.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="icmp">
+<section id="section-5.6">
+        <h3 id="name-icmp-processing">
+<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-icmp-processing" class="section-name selfRef">ICMP Processing</a>
+        </h3>
+<p id="section-5.6-1">This section will cover the selection of a source address and a route
+for ICMP and ICMPv6 replies. It will also cover how a host relates an
+incoming error to the operation that caused it.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="multicast">
+<section id="section-5.7">
+        <h3 id="name-multicast-and-broadcast">
+<a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-multicast-and-broadcast" class="section-name selfRef">Multicast and Broadcast</a>
+        </h3>
+<p id="section-5.7-1">This section will address multicast group membership, the choice of an
+outgoing interface, and delivery to local listeners. It will also cover
+IPv4 broadcasts on links that carry traffic for several PvDs.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="resolution">
+<section id="section-6">
+      <h2 id="name-name-resolution">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-name-resolution" class="section-name selfRef">Name Resolution</a>
+      </h2>
+<p id="section-6-1"><span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4.4" class="relref">Section 3.4.4</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> recommends using a source address provisioned
+for the resolver's PvD and using answers only on that PvD. This section
+will address resolver and search domain selection, reuse of cached
+answers, and the use of lookup results in subsequent operations.<a href="#section-6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="transport">
+<section id="section-7">
+      <h2 id="name-transport-layer-behavior">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-transport-layer-behavior" class="section-name selfRef">Transport Layer Behavior</a>
+      </h2>
+<p id="section-7-1">A transport operation can involve several IP layer operations. This
+section will describe which PvD information is available to the transport
+and which results are visible to the application.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<div id="establishment">
+<section id="section-7.1">
+        <h3 id="name-connection-establishment">
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-connection-establishment" class="section-name selfRef">Connection Establishment</a>
+        </h3>
+<p id="section-7.1-1">This section will follow a connection request from the application's
+path preferences through name resolution and connection attempts. It
+will cover attempts that use different candidate PvDs.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="listeners">
+<section id="section-7.2">
+        <h3 id="name-listening-applications">
+<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-listening-applications" class="section-name selfRef">Listening Applications</a>
+        </h3>
+<p id="section-7.2-1"><span><a href="https://rfc-editor.org/rfc/rfc7556#section-5.2.3" class="relref">Section 5.2.3</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> discusses policy for listening applications.
+This section will address the effect of that policy on listeners bound
+to a specific local address and on listeners that accept connections at
+any local address.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="connectionless">
+<section id="section-7.3">
+        <h3 id="name-connectionless-communicatio">
+<a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-connectionless-communicatio" class="section-name selfRef">Connectionless Communication</a>
+        </h3>
+<p id="section-7.3-1">For IPv4, <span><a href="https://rfc-editor.org/rfc/rfc1122#page-61" class="relref">Section 3.3.4.2</a> of [<a href="#RFC1122" class="cite xref">RFC1122</a>]</span> recommends
+the specific-destination address of the request as the source address
+of the response. This section will cover the information available to a
+datagram recipient and its use in selecting a PvD for a reply.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="multipath">
+<section id="section-7.4">
+        <h3 id="name-multipath-communication-and">
+<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-multipath-communication-and" class="section-name selfRef">Multipath Communication and Connection Migration</a>
+        </h3>
+<p id="section-7.4-1">A transport can use several paths concurrently or move a connection
+from one path to another. This section will address both cases when
+the paths use different PvDs.<a href="#section-7.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="changes">
+<section id="section-8">
+      <h2 id="name-changes-to-network-configur">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-changes-to-network-configur" class="section-name selfRef">Changes to Network Configuration</a>
+      </h2>
+<p id="section-8-1">An address can expire, a route can change, or a PvD can become
+unavailable. This section will address the effects on pending requests,
+established communication, and notifications to applications.<a href="#section-8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="logical">
+<section id="section-9">
+      <h2 id="name-logical-interfaces">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-logical-interfaces" class="section-name selfRef">Logical Interfaces</a>
+      </h2>
+<p id="section-9-1">This section will describe how applications can learn which PvDs are
+available, express selection criteria, and observe changes. It will
+relate these functions to <span><a href="https://rfc-editor.org/rfc/rfc7556#section-6" class="relref">Section 6</a> of [<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> and the <code>pvd</code>
+Selection Property in <span><a href="https://rfc-editor.org/rfc/rfc9622#section-6.2.12" class="relref">Section 6.2.12</a> of [<a href="#RFC9622" class="cite xref">RFC9622</a>]</span>. These interfaces
+describe interactions with the host, not a particular API binding.<a href="#section-9-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="unaware">
+<section id="section-10">
+      <h2 id="name-pvd-unaware-applications">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-pvd-unaware-applications" class="section-name selfRef">PvD-Unaware Applications</a>
+      </h2>
+<p id="section-10-1">A PvD-unaware application supplies no explicit PvD selection.
+<span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.4.4" class="relref">Section 3.4.4</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> recommends that a PvD-unaware name
+resolution API use resolvers from a single PvD for a given query. This
+section will consider how host policy affects that lookup and subsequent
+communication.<a href="#section-10-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="operations">
+<section id="section-11">
+      <h2 id="name-operational-considerations">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-operational-considerations" class="section-name selfRef">Operational Considerations</a>
+      </h2>
+<p id="section-11-1">This section will cover diagnosis of failures when name resolution
+succeeds but the destination is unreachable. Useful observations include
+the resolver that answered the query, the source address, the next hop,
+and the PvD associations of each.<a href="#section-11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">
-<section id="section-3">
+<section id="section-12">
       <h2 id="name-security-considerations">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-3-1">TODO Security<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-12-1">Association with a PvD does not by itself establish trust in the
+configuration source or authorize an application to use the PvD.
+Sections <a href="https://rfc-editor.org/rfc/rfc7556#section-7" class="relref">7</a> and <a href="https://rfc-editor.org/rfc/rfc7556#section-8" class="relref">8</a> of <span>[<a href="#RFC7556" class="cite xref">RFC7556</a>]</span> discuss trust and attacks on configuration
+information. <span><a href="https://rfc-editor.org/rfc/rfc8801#section-6" class="relref">Section 6</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> describes the security limits of
+PvD identification in RAs.<a href="#section-12-1" class="pilcrow">¶</a></p>
+<p id="section-12-2">An untrusted router can advertise a familiar PvD ID with a route or a
+recursive DNS resolver under its control. A host that relies on the ID
+alone can send traffic through an unintended network. If the networks
+use overlapping address spaces, the traffic can reach a different host
+without any apparent routing failure.<a href="#section-12-2" class="pilcrow">¶</a></p>
+<p id="section-12-3">An application with unauthorized access to a PvD could reach services
+that the administrator intended to restrict. An application with access
+to several PvDs could also relay data between networks that otherwise
+have no route to each other.<a href="#section-12-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="privacy">
+<section id="section-13">
+      <h2 id="name-privacy-considerations">
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
+      </h2>
+<p id="section-13-1">A query sent to an unintended resolver can disclose an internal service
+name even if the host never attempts a connection. A search domain can
+also reveal an organization's name. <span><a href="https://rfc-editor.org/rfc/rfc8801#section-7" class="relref">Section 7</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span> discusses
+information disclosed when a host retrieves PvD Additional Information,
+including the DNS lookup for that retrieval.<a href="#section-13-1" class="pilcrow">¶</a></p>
+<p id="section-13-2">An application that can inspect PvD configuration can learn about
+network attachments that it does not use. Resolver addresses, search
+domains, and prefixes can reveal the networks available to the host.
+An observer can correlate attachments over time by comparing PvD IDs.
+An ID can also identify a service available on several access networks,
+so a repeated ID does not establish that the host returned to the same
+link (<span><a href="https://rfc-editor.org/rfc/rfc8801#section-3" class="relref">Section 3</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>).<a href="#section-13-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
-<section id="section-4">
+<section id="section-14">
       <h2 id="name-iana-considerations">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-4-1">This document has no IANA actions.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-14-1">This document requests no IANA actions.<a href="#section-14-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="sec-normative-references">
-<section id="section-5">
-      <h2 id="name-normative-references">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<div id="sec-combined-references">
+<section id="section-15">
+      <h2 id="name-references">
+<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
+<div id="sec-normative-references">
+<section id="section-15.1">
+        <h3 id="name-normative-references">
+<a href="#section-15.1" class="section-number selfRef">15.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
 <dl class="references">
 <dt id="RFC2119">[RFC2119]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
-    <dd>
+      <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="sec-informative-references">
+<section id="section-15.2">
+        <h3 id="name-informative-references">
+<a href="#section-15.2" class="section-number selfRef">15.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="RFC1122">[RFC1122]</dt>
+        <dd>
+<span class="refAuthor">Braden, R., Ed.</span>, <span class="refTitle">"Requirements for Internet Hosts - Communication Layers"</span>, <span class="seriesInfo">STD 3</span>, <span class="seriesInfo">RFC 1122</span>, <span class="seriesInfo">DOI 10.17487/RFC1122</span>, <time datetime="1989-10" class="refDate">October 1989</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1122">https://www.rfc-editor.org/rfc/rfc1122</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6724">[RFC6724]</dt>
+        <dd>
+<span class="refAuthor">Thaler, D., Ed.</span>, <span class="refAuthor">Draves, R.</span>, <span class="refAuthor">Matsumoto, A.</span>, and <span class="refAuthor">T. Chown</span>, <span class="refTitle">"Default Address Selection for Internet Protocol Version 6 (IPv6)"</span>, <span class="seriesInfo">RFC 6724</span>, <span class="seriesInfo">DOI 10.17487/RFC6724</span>, <time datetime="2012-09" class="refDate">September 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6724">https://www.rfc-editor.org/rfc/rfc6724</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7556">[RFC7556]</dt>
+        <dd>
+<span class="refAuthor">Anipko, D., Ed.</span>, <span class="refTitle">"Multiple Provisioning Domain Architecture"</span>, <span class="seriesInfo">RFC 7556</span>, <span class="seriesInfo">DOI 10.17487/RFC7556</span>, <time datetime="2015-06" class="refDate">June 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7556">https://www.rfc-editor.org/rfc/rfc7556</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8028">[RFC8028]</dt>
+        <dd>
+<span class="refAuthor">Baker, F.</span> and <span class="refAuthor">B. Carpenter</span>, <span class="refTitle">"First-Hop Router Selection by Hosts in a Multi-Prefix Network"</span>, <span class="seriesInfo">RFC 8028</span>, <span class="seriesInfo">DOI 10.17487/RFC8028</span>, <time datetime="2016-11" class="refDate">November 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8028">https://www.rfc-editor.org/rfc/rfc8028</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8801">[RFC8801]</dt>
+        <dd>
+<span class="refAuthor">Pfister, P.</span>, <span class="refAuthor">Vyncke, É.</span>, <span class="refAuthor">Pauly, T.</span>, <span class="refAuthor">Schinazi, D.</span>, and <span class="refAuthor">W. Shao</span>, <span class="refTitle">"Discovering Provisioning Domain Names and Data"</span>, <span class="seriesInfo">RFC 8801</span>, <span class="seriesInfo">DOI 10.17487/RFC8801</span>, <time datetime="2020-07" class="refDate">July 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8801">https://www.rfc-editor.org/rfc/rfc8801</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9622">[RFC9622]</dt>
+      <dd>
+<span class="refAuthor">Trammell, B., Ed.</span>, <span class="refAuthor">Welzl, M., Ed.</span>, <span class="refAuthor">Enghardt, R.</span>, <span class="refAuthor">Fairhurst, G.</span>, <span class="refAuthor">Kühlewind, M.</span>, <span class="refAuthor">Perkins, C. S.</span>, <span class="refAuthor">Tiesel, P.S.</span>, and <span class="refAuthor">T. Pauly</span>, <span class="refTitle">"An Abstract Application Programming Interface (API) for Transport Services"</span>, <span class="seriesInfo">RFC 9622</span>, <span class="seriesInfo">DOI 10.17487/RFC9622</span>, <time datetime="2025-01" class="refDate">January 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9622">https://www.rfc-editor.org/rfc/rfc9622</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="examples">
 <section id="appendix-A">
-      <h2 id="name-acknowledgments">
-<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      <h2 id="name-example-deployments">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-deployments" class="section-name selfRef">Example Deployments</a>
       </h2>
-<p id="appendix-A-1">TODO acknowledge.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">These examples are informative.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="two-interfaces">
+<section id="appendix-A.1">
+        <h3 id="name-a-host-with-multiple-networ">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-a-host-with-multiple-networ" class="section-name selfRef">A Host with Multiple Network Interfaces</a>
+        </h3>
+<p id="appendix-A.1-1">A laptop connects to an office network over Ethernet and to a guest
+network over Wi-Fi. Each network provides an address, a default route,
+and DNS configuration:<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.1-2.1">
+            <p id="appendix-A.1-2.1.1">On Ethernet, the laptop uses 192.0.2.10/24, a default route via
+192.0.2.1, the resolver at 192.0.2.53, and the search domain
+<code>office.example</code>.<a href="#appendix-A.1-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-2.2">
+            <p id="appendix-A.1-2.2.1">On Wi-Fi, it uses 198.51.100.10/24, a default route via 198.51.100.1,
+the resolver at 198.51.100.53, and the search domain <code>guest.example</code>.<a href="#appendix-A.1-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-A.1-3">The office resolver returns 203.0.113.20 for <code>printer.office.example</code>.
+Only the office network has a route to the printer. A connection through
+the office PvD can succeed even if the laptop normally uses Wi-Fi for
+Internet access.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="one-interface">
+<section id="appendix-A.2">
+        <h3 id="name-multiple-pvds-on-a-single-n">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-multiple-pvds-on-a-single-n" class="section-name selfRef">Multiple PvDs on a Single Network Interface</a>
+        </h3>
+<p id="appendix-A.2-1">A host receives two RAs on one interface. The same router sends both
+RAs from the same link-local address. Each RA contains one PvD Option,
+as described in <span><a href="https://rfc-editor.org/rfc/rfc8801#section-3.2" class="relref">Section 3.2</a> of [<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-2">One RA identifies <code>access.example</code> and advertises 2001:db8:1::/64.
+The other identifies <code>voice.example</code> and advertises 2001:db8:2::/64.
+Each Explicit PvD has its own recursive DNS resolver. Binding an
+application to the interface selects neither the prefix nor the
+resolver. Both PvDs use that interface.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="provider">
+<section id="appendix-A.3">
+        <h3 id="name-a-virtual-machine-with-acce">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-a-virtual-machine-with-acce" class="section-name selfRef">A Virtual Machine with Access to Provider Services</a>
+        </h3>
+<p id="appendix-A.3-1">A virtual machine has one virtual network interface. The infrastructure
+provider supplies two PvDs through the virtual network configuration.
+This example does not assume that DHCPv4 or the procedures in <span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>
+alone can convey this configuration.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">One PvD provides a default route and a recursive DNS resolver for
+general Internet access. The other provides a route to 2001:db8:30::/48
+and a resolver at 2001:db8:30::53. That resolver supplies addresses for
+<code>storage.provider.example</code> and <code>api.provider.example</code>. This PvD provides
+access to storage services and other provider APIs. It need not provide
+general Internet connectivity.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-3">An application can use both PvDs concurrently. For example, it can
+retrieve an object from the provider's storage service while it sends
+that object to a client over the Internet.<a href="#appendix-A.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="authors-addresses">
