@@ -155,8 +155,8 @@ Table of Contents
    [RFC8801] specifies how a host identifies PvDs from IPv6 Router
    Advertisements (RAs) and associates configuration information with
    those PvDs.  Section 3.4 of [RFC8801] leaves two mechanisms outside
-   its scope: how an application expresses its choice of a PvD or a set
-   of PvDs, and how the host enforces that choice.
+   its scope: how an application expresses its choice of one or more
+   PvDs and how the host enforces that choice.
 
    The Transport Services API provides one way to express such a choice.
    The pvd Selection Property in Section 6.2.12 of [RFC9622] lets an
@@ -253,19 +253,16 @@ Table of Contents
    restriction relates the source address to the outgoing physical
    interface.  It applies only to datagrams without a source route.
 
-   [RFC1122] expresses no preference between the following models.  In
-   the route computations, TOS denotes the IPv4 Type of Service.
+   [RFC1122] expresses no preference between the following models.
 
 3.1.  The Weak End System Model
 
    On reception, the host does not discard a datagram solely because the
    destination address corresponds to a different physical interface.
 
-   On transmission, the host does not restrict the choice of outgoing
-   interface to the interface that corresponds to the source address.
-   The route computation selects both a gateway and an interface:
-
-   route(dest IP addr, TOS) -> gateway, interface
+   On transmission, the host uses the destination address and the IPv4
+   Type of Service to select a gateway and an outgoing interface.  The
+   outgoing interface need not correspond to the source address.
 
 3.2.  The Strong End System Model
 
@@ -275,10 +272,9 @@ Table of Contents
 
    On transmission, the host sends a datagram without a source route
    only through the physical interface that corresponds to its source
-   address.  The route computation uses the source address to select a
-   gateway that is directly reachable through that interface:
-
-   route(src IP addr, dest IP addr, TOS) -> gateway
+   address.  The host uses the source address, the destination address,
+   and the IPv4 Type of Service to select a gateway directly reachable
+   through that interface.
 
 3.3.  Multiple Provisioning Domains
 
@@ -312,8 +308,8 @@ Table of Contents
    intermediate level, applications express requirements and
    preferences.  At the advanced level, applications can enumerate and
    select PvDs.  Host policy and user choices can limit which PvDs an
-   application can see or use.  The architecture also provides for
-   notifications of changes in the set of available PvDs.
+   application can see or use.  Applications can also receive
+   notifications when the available PvDs change.
 
 3.4.  Existing PvD-Aware Host Requirements
 
@@ -365,8 +361,8 @@ Table of Contents
 
    For operations such as name resolution, address selection, and
    default router selection, Section 3.4 of [RFC8801] permits hosts and
-   applications to consider only the configuration associated with a
-   nonempty subset of PvDs.
+   applications to consider only the configuration associated with one
+   or more PvDs of their choice.
 
 4.  The PvD-Aware End System Model
 
@@ -385,8 +381,8 @@ Table of Contents
 
    The model distinguishes two aspects of a networking operation:
 
-   Selection:  The host or application identifies a PvD or a set of
-      candidate PvDs for the operation.
+   Selection:  The host or application selects a PvD or identifies one
+      or more candidate PvDs for the operation.
 
    Use:  The host performs the operation with configuration information
       associated with a selected PvD.
@@ -472,33 +468,33 @@ Table of Contents
 
 4.3.  Provisioning Domain Identification
 
-   The same PvD ID can appear on more than one link.  The model
-   distinguishes an advertised PvD ID from the identity of a local PvD
-   instance.  This revision does not specify when a host treats two
-   advertisements as referring to the same local instance.
+   A host can receive the same PvD ID on multiple interfaces.  For
+   example, an enterprise can advertise the same PvD ID on its wired and
+   wireless networks.
+
+   A host can associate configuration information received on these
+   interfaces with a single PvD, subject to the authentication and
+   policy considerations described in Section 2.3 of [RFC7556].
+
+   Receipt of the same PvD ID on multiple interfaces does not establish
+   that the advertisements originated from the same administrative
+   domain.
 
 4.4.  Provisioning Domain Selection
 
-   Application input, host policy, and available connectivity can
-   constrain the set of candidate PvDs.  A requirement to use a specific
-   PvD excludes other PvDs for that operation.  A preference for a PvD
-   influences the choice without excluding alternatives.  This
-   distinction corresponds to Require and Prefer for the pvd Selection
-   Property in Section 6.2.12 of [RFC9622].
+   Application input, host policy, and available connectivity can limit
+   which PvDs the host considers.  Requiring a specific PvD excludes
+   other PvDs for that operation.  Preferring a PvD influences the
+   choice without excluding alternatives.  This distinction corresponds
+   to Require and Prefer for the pvd Selection Property in
+   Section 6.2.12 of [RFC9622].
 
 4.5.  Configuration Eligibility
 
-   Let C be the set of network configuration objects on a host.  For an
-   object c, let P(c) be the set of PvDs associated with that object.
-   For a particular PvD p, the set of associated objects is:
-
-   C(p) = { c in C | p in P(c) }
-
-   C(p) contains all objects associated with p, including those shared
-   with other PvDs.  Host policy and protocol requirements can further
-   restrict which objects are eligible for an operation.  Existing
-   networking algorithms determine which inputs are applicable to that
-   operation.
+   A host can consider any configuration object associated with a
+   selected PvD, including an object shared with other PvDs.  Host
+   policy and protocol requirements can further restrict which objects
+   are eligible for an operation.
 
    When a host performs a networking operation that requires a specific
    PvD, the host MUST restrict its selection of network configuration
@@ -519,28 +515,23 @@ Table of Contents
    requirements propagate across tunnels or virtual private networks
    (VPNs).
 
-   Consider an ordinary unicast DNS query.  In this example, the host
-   can use either of two PvDs, X and Y.  Both include the same resolver
-   configuration.  Each has its own source address assignment, route to
-   the resolver, and interface attachment.  The network reached through
-   Y discards packets with a source address from X.
+   For example, a host can send a unicast DNS query through either PvD X
+   or PvD Y.  Both share a recursive DNS resolver.  Each has its own
+   source address assignment, route to the resolver, and interface
+   attachment.  The network reached through Y discards packets with a
+   source address from X.
 
-   If the host pools the objects from X and Y without regard to their
-   associations, it can select the source address assignment from X and
-   the route from Y.  No permitted PvD is associated with both objects.
+   For this transmission, the host can determine whether the source
+   address assignment, route, and outgoing interface attachment have at
+   least one permitted PvD in common.
 
-   For this example, let A denote the set of permitted candidate PvDs, s
-   the source address assignment, r the route, and i the outgoing
-   interface attachment.  A useful test is whether the following
-   intersection is nonempty:
+   The source address assignment from X and the route from Y have no
+   permitted PvD in common.  The host can instead select the source
+   address assignment, route, and outgoing interface attachment
+   associated with X.  It can make the corresponding selection for Y.
 
-   A intersect P(s) intersect P(r) intersect P(i)
-
-   The intersection is empty for the source address assignment from X
-   and the route and attachment from Y.  If the host uses all three
-   objects from X, the intersection contains X.  This identifies a
-   common permitted PvD but does not establish reachability.  The test
-   is illustrative, not a general rule for all networking operations.
+   A common permitted PvD does not guarantee that the destination is
+   reachable.
 
 4.6.  Relationship to Other End System Models
 
@@ -631,12 +622,11 @@ Table of Contents
    attachment are subject to Section 4.5.
 
    For example, an application requires PvD X and specifies both a
-   source address and an outgoing interface.  The only assignment of
-   that address is associated only with X.  The administrator has
-   assigned the outgoing interface exclusively to PvD Y.  The two
-   objects have no permitted PvD in common.  The host cannot satisfy
-   both constraints for this transmission.  Sending through Y instead
-   would not satisfy the request.
+   source address and an outgoing interface.  The address is assigned
+   only in X.  The administrator has assigned the outgoing interface
+   exclusively to PvD Y.  The address assignment and interface
+   attachment have no permitted PvD in common.  The host cannot satisfy
+   both constraints.
 
 5.5.  Incoming Packet Processing
 
@@ -697,7 +687,7 @@ Table of Contents
 
    A host can restrict access to a local IP service according to the PvD
    associations of the communicating endpoints and local policy.  A
-   service can be private to one PvD, shared by a subset of PvDs, or
+   service can be private to one PvD, shared by several PvDs, or
    available to all PvDs permitted by policy (Appendix A.4).
 
    The model requires neither loopback connectivity in every PvD nor any
@@ -771,21 +761,22 @@ Table of Contents
    *  The PvDs that the application is authorized to use.
 
    *  The PvDs on which a particular listening endpoint accepts
-      communication.  These can be a subset of the authorized PvDs.
+      communication.  The endpoint can listen on some or all of the
+      authorized PvDs.
 
    *  The PvD used for an individual communication, when one is
       identified.
 
-   A listener can accept communication on one or more PvDs.  Binding to
-   a wildcard local address broadens the set of matching destination
-   addresses.  It does not by itself authorize the listener to accept
-   communication on every PvD.  Ordinary transport demultiplexing rules
-   still apply to both wildcard and specific address bindings.
+   Binding to a wildcard local address lets a listener match more
+   destination addresses.  It does not by itself authorize the listener
+   to accept communication on every PvD.  Ordinary transport
+   demultiplexing rules still apply to both wildcard and specific
+   address bindings.
 
    For local communication (Section 5.8) that requires a particular PvD,
    a listening endpoint is eligible only if it accepts communication
    within that PvD and all other delivery and authorization conditions
-   hold.  The communicating applications need not have identical sets of
+   hold.  The two applications can have different permissions for other
    PvDs.  For example, a local service listens on PvDs X and Y.  A
    client authorized to use only X can reach the service through X.
    This does not give the client access to other services restricted to
@@ -809,11 +800,11 @@ Table of Contents
 
 8.  Changes to Network Configuration
 
-   A local PvD instance, an interface attachment, and an individual
-   address assignment or other configuration object can have different
-   lifetimes.  An object's association with a PvD can end while both the
-   object and the PvD remain (Section 4.2).  The lifetime of a transport
-   endpoint is also distinct from these lifetimes.
+   A PvD maintained by the host can have a different lifetime from an
+   interface attachment, an address assignment, or another configuration
+   object.  An object's association with a PvD can end while both the
+   object and the PvD remain (Section 4.2).  A transport endpoint also
+   has its own lifetime.
 
    For example, an administrator configures a PvD for a VPN.  A service
    listens on a locally configured address in that PvD.  If the VPN
