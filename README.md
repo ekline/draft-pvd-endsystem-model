@@ -1,8 +1,8 @@
 <!-- regenerate: on (set to off if you edit this file) -->
 
-# An End System Model for Provisioning Domains (PvDs)
+# The Provisioning Domain Aware End System Model
 
-This is the working area for the individual Internet-Draft, "An End System Model for Provisioning Domains (PvDs)".
+This is the working area for the individual Internet-Draft, "The Provisioning Domain Aware End System Model".
 
 * [Editor's Copy](https://ekline.github.io/draft-pvd-endsystem-model/#go.draft-ek-intarea-pvd-endsystem-model.html)
 * [Datatracker Page](https://datatracker.ietf.org/doc/draft-ek-intarea-pvd-endsystem-model)
